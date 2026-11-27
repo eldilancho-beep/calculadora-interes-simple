@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de interés simple</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+        .calculadora {
+            background: white;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 12px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            background: #0078d4;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <h2>Calculadora de interés simple</h2>
+
+        <input type="number" id="capital"
+               placeholder="Capital inicial">
+
+        <input type="number" id="tasa"
+               placeholder="Tasa de interés anual (%)">
+
+        <input type="number" id="tiempo"
+               placeholder="Tiempo en años">
+
+        <button onclick="calcular()">Calcular</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function calcular() {
+            let capital = Number(document.getElementById("capital").value);
+            let tasa = Number(document.getElementById("tasa").value) / 100;
+            let tiempo = Number(document.getElementById("tiempo").value);
+
+            let interes = capital * tasa * tiempo;
+            let total = capital + interes;
+
+            document.getElementById("resultado").innerHTML =
+                "Interés generado: $" + interes.toFixed(2) +
+                "<br>Total acumulado: $" + total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
